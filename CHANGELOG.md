@@ -18,6 +18,7 @@ HumHub Changelog
 - Enh #9014: Code: param and return types on closures and arrow functions
 - Enh #9013: Code: `=== []` over `empty()` on arrays
 - Enh #9012: Dev: Rector keeps class names in migrations as strings
+- Enh #9033: Code: removed needless casts and `null` arguments, first-class callable syntax
 - Enh #9004: Filter bar takes one row, the filters that don't fit fold behind "More filters"
 - Fix #9005: The ⋮ button of sidebar cards, content cards and page headers has all four corners rounded
 - Fix #9006: The pager shows chevrons for the first, previous, next and last page, no longer the same icon for first and previous, and for next and last
