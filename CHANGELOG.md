@@ -17,6 +17,7 @@ HumHub Changelog
 - Enh #9035: Tests: `declare(strict_types=1)` in the remaining tests, more precise asserts
 - Enh #9015: Tests: `declare(strict_types=1)` in the remaining tests
 - Enh #9014: Code: param and return types on closures and arrow functions
+- Enh #9034: Code: `readonly` private properties, `instanceof` over null compare, types on remaining closures
 - Enh #9013: Code: `=== []` over `empty()` on arrays
 - Enh #9012: Dev: Rector keeps class names in migrations as strings
 - Enh #9004: Filter bar takes one row, the filters that don't fit fold behind "More filters"

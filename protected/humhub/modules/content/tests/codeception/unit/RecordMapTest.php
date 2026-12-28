@@ -43,7 +43,7 @@ class RecordMapTest extends HumHubDbTestCase
         $otherId = null;
 
         // It maps the record after getId() looked for it, before getId() inserts it
-        $mapMeanwhile = function () use ($other, $post, &$otherId) {
+        $mapMeanwhile = function () use ($other, $post, &$otherId): void {
             $other->prepare('INSERT INTO record_map (model, pk) VALUES (?, ?)')->execute([$post::class, $post->id]);
             $otherId = (int)$other->lastInsertId();
         };
@@ -76,7 +76,7 @@ class RecordMapTest extends HumHubDbTestCase
         $post = Post::findOne(1);
         RecordMap::deleteAll(['model' => $post::class, 'pk' => $post->id]);
 
-        $cancelInsert = function (ModelEvent $event) {
+        $cancelInsert = function (ModelEvent $event): void {
             $event->isValid = false;
         };
         Event::on(RecordMap::class, BaseActiveRecord::EVENT_BEFORE_INSERT, $cancelInsert);
@@ -95,7 +95,7 @@ class RecordMapTest extends HumHubDbTestCase
         $post = Post::findOne(1);
         RecordMap::deleteAll(['model' => $post::class, 'pk' => $post->id]);
 
-        $failAfterInsert = function () {
+        $failAfterInsert = function (): void {
             throw new IntegrityException('Duplicate entry in another table');
         };
         Event::on(RecordMap::class, BaseActiveRecord::EVENT_AFTER_INSERT, $failAfterInsert);
